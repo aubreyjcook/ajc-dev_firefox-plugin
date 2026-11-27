@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "X Media Downloader",
+  "version": "1.0.0",
+  "description": "Download images and videos from your X Bookmarks or Likes.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "x-media-downloader@ajc-dev",
+      "strict_min_version": "121.0"
+    }
+  },
+  "permissions": ["downloads", "storage", "scripting", "tabs"],
+  "host_permissions": [
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.twimg.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "X Media Downloader",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://x.com/*", "*://twitter.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["interceptor.js"],
+      "matches": ["*://x.com/*", "*://twitter.com/*"]
+    }
+  ]
+}

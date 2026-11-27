@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X Media Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <h1>X Media Downloader</h1>
+      <p class="hint">
+        Open Bookmarks or Likes, pick one action, then start. Download and delete
+        never run at the same time.
+      </p>
+
+      <fieldset>
+        <legend>Action</legend>
+        <label>
+          <input type="radio" name="kind" value="download" checked />
+          Download media
+        </label>
+        <label>
+          <input type="radio" name="kind" value="delete" />
+          Delete all entries
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Source</legend>
+        <label>
+          <input type="radio" name="source" value="bookmarks" checked />
+          Bookmarks
+        </label>
+        <label>
+          <input type="radio" name="source" value="likes" />
+          Likes
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="start" type="button">Start</button>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+
+      <p id="status" class="status">Idle</p>
+      <p id="warning" class="warning" hidden></p>
+
+      <dl class="counters">
+        <div>
+          <dt>Found</dt>
+          <dd id="found">0</dd>
+        </div>
+        <div>
+          <dt id="success-label">Downloaded</dt>
+          <dd id="succeeded">0</dd>
+        </div>
+        <div>
+          <dt>Failed</dt>
+          <dd id="failed">0</dd>
+        </div>
+        <div>
+          <dt>Queued</dt>
+          <dd id="queued">0</dd>
+        </div>
+      </dl>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
